@@ -4,7 +4,7 @@ My agent setup: global instructions (`AGENTS.md`), status line and skills, synce
 
 Source of truth is `~/config/claude` on my Mac. `settings.json` and `agents/` are not in this repo.
 
-98 skills in `skills/`.
+99 skills in `skills/`.
 
 ## Workflow and GitHub
 
@@ -145,6 +145,7 @@ Source of truth is `~/config/claude` on my Mac. `settings.json` and `agents/` ar
 | Skill | What it does |
 |---|---|
 | [`music`](skills/music) (plugin) | Plugin: ableton |
+| [`screenshots`](skills/screenshots) | Generate marketing screenshots of your app using Playwright. |
 | [`rex`](skills/rex) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
 | [`rust-best-practices`](skills/rust-best-practices) | Guide for writing idiomatic Rust code based on Apollo GraphQL's best practices handbook. |
 | [`there-there`](skills/there-there) | Manage There There helpdesk tickets, contacts, and channels using the there-there CLI. |
