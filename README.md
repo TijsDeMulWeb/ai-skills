@@ -157,7 +157,7 @@ There is no permanent local copy of this repo. GitHub is the source; `sync.sh` c
 | Agent | Skills | Instructions |
 |---|---|---|
 | Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` |
-| Codex | `~/.agents/skills`, `~/.codex/skills` | `~/.codex/AGENTS.md` |
+| Codex | `~/.agents/skills` | `~/.codex/AGENTS.md` |
 
 T3 Code runs on Claude Code or Codex and picks up their skills. Add more targets at the top of the script.
 

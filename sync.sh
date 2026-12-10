@@ -25,8 +25,7 @@ MARKER=".synced-from-config"
 # Where each agent looks for personal skills. Add or remove lines here.
 SKILL_TARGETS=(
   "$HOME/.claude/skills"   # Claude Code
-  "$HOME/.agents/skills"   # Codex (current location), also Cursor, Gemini CLI, OpenCode
-  "$HOME/.codex/skills"    # Codex (older location)
+  "$HOME/.agents/skills"   # Codex, also Cursor, Gemini CLI, OpenCode
   # "$HOME/.t3/skills"     # T3 Code runs on Claude Code or Codex and uses their skills; enable only if needed
 )
 
