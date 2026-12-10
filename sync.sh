@@ -109,6 +109,11 @@ for target in "${SKILL_TARGETS[@]}"; do
     continue
   fi
 
+  # A skills folder that is itself a broken link (for example to a deleted repo) becomes a real folder.
+  if [ -L "$target" ] && [ ! -e "$target" ]; then
+    run rm "$target"
+    echo "  replaced broken link with a folder"
+  fi
   [ -d "$target" ] || run mkdir -p "$target"
 
   for name in "${skills[@]}"; do
