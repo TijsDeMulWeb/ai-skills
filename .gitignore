@@ -1,0 +1,16 @@
+.DS_Store
+settings.json
+agents/
+*.tar.gz
+
+# Symlinks to ~/config/.agents/skills, listed in README
+skills/code-review
+skills/grill-me
+skills/grill-with-docs
+skills/implement
+skills/improve-codebase-architecture
+skills/research
+skills/teach
+skills/wayfinder
+skills/wizard
+skills/writing-for-agents
