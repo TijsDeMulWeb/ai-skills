@@ -1,6 +1,6 @@
 # Claude config
 
-My Claude Code setup: global instructions (`AGENTS.md`), status line and skills.
+My agent setup: global instructions (`AGENTS.md`), status line and skills, synced to Claude Code and Codex with `sync.sh`.
 
 Source of truth is `~/config/claude` on my Mac. `settings.json` and `agents/` are not in this repo.
 
@@ -148,6 +148,25 @@ Source of truth is `~/config/claude` on my Mac. `settings.json` and `agents/` ar
 | [`rex`](skills/rex) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
 | [`rust-best-practices`](skills/rust-best-practices) | Guide for writing idiomatic Rust code based on Apollo GraphQL's best practices handbook. |
 | [`there-there`](skills/there-there) | Manage There There helpdesk tickets, contacts, and channels using the there-there CLI. |
+
+## Sync to the agents
+
+`sync.sh` puts the skills and `AGENTS.md` where each agent looks for them, as symlinks to this folder:
+
+| Agent | Skills | Instructions |
+|---|---|---|
+| Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` |
+| Codex | `~/.agents/skills`, `~/.codex/skills` | `~/.codex/AGENTS.md` |
+
+T3 Code runs on Claude Code or Codex and picks up their skills, so it needs no folder of its own. Add more targets at the top of the script.
+
+```bash
+./sync.sh --dry-run   # show what would change
+./sync.sh             # link (edits show up everywhere at once)
+./sync.sh --copy      # copy instead, for a tool that does not follow symlinks
+```
+
+Run it again after adding, renaming or removing a skill. It only touches links and copies it made itself; a real folder with the same name is skipped and reported. An existing `CLAUDE.md` or `AGENTS.md` is moved to a `.backup-` file first.
 
 ## Not in this repo
 
