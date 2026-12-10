@@ -5,6 +5,10 @@
 #   ./sync.sh --copy     copy instead of link (for a tool that does not follow symlinks)
 #   ./sync.sh --dry-run  show what would happen, change nothing
 #
+# Without a local copy of the repo:
+#   tmp=$(mktemp -d) && git clone -q --depth 1 https://github.com/TijsDeMulWeb/ai-skills "$tmp" \
+#     && "$tmp/sync.sh" --copy && rm -rf "$tmp"
+#
 # Re-run after adding, renaming or removing a skill. Editing an existing skill needs no re-run
 # in link mode.
 #
@@ -38,7 +42,7 @@ for arg in "$@"; do
   case "$arg" in
     --copy) MODE="copy" ;;
     --dry-run) DRY=1 ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -54,6 +58,8 @@ warn() { echo "  skip: $*"; skipped=$((skipped + 1)); }
 # A path is ours if it is a symlink into this repo, or a copy carrying our marker.
 is_ours() {
   local p="$1"
+  # A broken link points nowhere, so replacing it loses nothing (for example after moving this repo).
+  if [ -L "$p" ] && [ ! -e "$p" ]; then return 0; fi
   if [ -L "$p" ]; then
     case "$(readlink "$p")" in "$SRC"/*) return 0 ;; esac
     # Also ours if it resolves to the same place as a skill in this repo.
@@ -118,7 +124,7 @@ for target in "${SKILL_TARGETS[@]}"; do
       [ -f "$SKILLS_SRC/$name/SKILL.md" ] && continue
       if [ -L "$entry" ] && [ ! -e "$entry" ]; then
         case "$(readlink "$entry")" in
-          "$SRC"/*|*/config/*) run rm "$entry"; removed=$((removed + 1)); echo "  removed stale: $name" ;;
+          */skills/*) run rm "$entry"; removed=$((removed + 1)); echo "  removed broken link: $name" ;;
         esac
       elif [ -d "$entry" ] && [ -f "$entry/$MARKER" ]; then
         run rm -rf "$entry"; removed=$((removed + 1)); echo "  removed stale: $name"
@@ -159,7 +165,8 @@ for target in "${INSTRUCTION_TARGETS[@]}"; do
   else
     run rm -f "$target"
     if [ "$DRY" -eq 1 ]; then echo "  would: copy AGENTS.md to $target"; else
-      { cat "$SRC/AGENTS.md"; printf '\n<!-- synced from %s/AGENTS.md, edit it there -->\n' "$SRC"; } > "$target"
+      origin="$(git -C "$SRC" remote get-url origin 2>/dev/null || echo "$SRC")"
+      { cat "$SRC/AGENTS.md"; printf '\n<!-- synced from AGENTS.md in %s, edit it there -->\n' "$origin"; } > "$target"
     fi
     copied=$((copied + 1))
   fi

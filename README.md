@@ -151,22 +151,25 @@ Source of truth is `~/config/claude` on my Mac. `settings.json` and `agents/` ar
 
 ## Sync to the agents
 
-`sync.sh` puts the skills and `AGENTS.md` where each agent looks for them, as symlinks to this folder:
+There is no permanent local copy of this repo. GitHub is the source; `sync.sh` copies the skills and `AGENTS.md` to where each agent looks for them:
 
 | Agent | Skills | Instructions |
 |---|---|---|
 | Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` |
 | Codex | `~/.agents/skills`, `~/.codex/skills` | `~/.codex/AGENTS.md` |
 
-T3 Code runs on Claude Code or Codex and picks up their skills, so it needs no folder of its own. Add more targets at the top of the script.
+T3 Code runs on Claude Code or Codex and picks up their skills. Add more targets at the top of the script.
+
+Install or update:
 
 ```bash
-./sync.sh --dry-run   # show what would change
-./sync.sh             # link (edits show up everywhere at once)
-./sync.sh --copy      # copy instead, for a tool that does not follow symlinks
+tmp=$(mktemp -d) && git clone -q --depth 1 https://github.com/TijsDeMulWeb/ai-skills "$tmp" \
+  && "$tmp/sync.sh" --copy && rm -rf "$tmp"
 ```
 
-Run it again after adding, renaming or removing a skill. It only touches links and copies it made itself; a real folder with the same name is skipped and reported. An existing `CLAUDE.md` or `AGENTS.md` is moved to a `.backup-` file first.
+Change a skill: clone the repo, edit, commit, push, then run the command above.
+
+The script only replaces copies and links it made itself (copies carry a `.synced-from-config` file). A real folder with the same name is skipped and reported. An existing `CLAUDE.md` or `AGENTS.md` is moved to a `.backup-` file first. `./sync.sh` without `--copy` links instead of copies, for when you do keep a local clone.
 
 ## Not in this repo
 
